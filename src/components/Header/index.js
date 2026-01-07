@@ -42,7 +42,9 @@ const Header = () => {
         />
       </Link>
       <Icons>
-        <Button onClick={toggleTheme}>{dark ? <Sun /> : <Moon />}</Button>
+        <Button data-testid="theme" onClick={toggleTheme}>
+          {dark ? <Sun /> : <Moon />}
+        </Button>
         <Button>
           <Image
             src="https://assets.ccbp.in/frontend/react-js/nxt-watch-profile-img.png"

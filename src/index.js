@@ -2,6 +2,7 @@ import React from 'react'
 import ReactDOM from 'react-dom'
 import {BrowserRouter} from 'react-router-dom'
 import {ThemeProvider} from './context/ThemeContext'
+import {SavedVideosProvider} from './context/SavedVideosContext'
 
 import App from './App'
 
@@ -9,7 +10,9 @@ ReactDOM.render(
   <React.StrictMode>
     <BrowserRouter>
       <ThemeProvider>
-        <App />
+        <SavedVideosProvider>
+          <App />
+        </SavedVideosProvider>
       </ThemeProvider>
     </BrowserRouter>
   </React.StrictMode>,

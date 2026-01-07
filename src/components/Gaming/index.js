@@ -10,7 +10,7 @@ import {Container, Split, Contents} from './style'
 const Gaming = () => {
   const {dark} = useTheme()
   return (
-    <Container data-testid="home" dark={dark}>
+    <Container data-testid="gaming" dark={dark}>
       <Header />
       <Split>
         <Sidebar />

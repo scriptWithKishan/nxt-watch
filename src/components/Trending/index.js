@@ -10,7 +10,7 @@ import {Container, Split, Contents} from './style'
 const Trending = () => {
   const {dark} = useTheme()
   return (
-    <Container data-testid="home" dark={dark}>
+    <Container data-testid="trending" dark={dark}>
       <Header />
       <Split>
         <Sidebar />

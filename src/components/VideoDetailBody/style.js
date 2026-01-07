@@ -64,11 +64,7 @@ export const Button = styled.button`
   align-items: center;
   font-size: 16px;
   margin: 0px 10px;
-  color: ${props => {
-    if (props.active) return '#3b82f6'
-    if (props.dark) return '#d7dfe9'
-    return '#606060'
-  }};
+  color: ${props => (props.active ? '#2563eb' : '#64748b')};
   background-color: transparent;
   border: 0px solid #ccc;
   cursor: pointer;

@@ -51,7 +51,11 @@ const Login = () => {
       Cookies.set('jwtToken', token, {expires: 3})
       history.replace('/')
     } catch (err) {
-      setError("*Username and Password didn't match")
+      if (err.response) {
+        setError(`*${err.response.data.error_msg}`)
+      } else {
+        setError('*Something went wrong')
+      }
     }
   }
 

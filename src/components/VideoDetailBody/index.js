@@ -1,4 +1,4 @@
-import {useState} from 'react'
+import {useState, useEffect} from 'react'
 import ReactPlayer from 'react-player'
 import {formatDistanceToNow} from 'date-fns'
 
@@ -6,6 +6,7 @@ import {AiOutlineLike, AiOutlineDislike} from 'react-icons/ai'
 import {RiPlayListAddLine} from 'react-icons/ri'
 
 import {useTheme} from '../../context/ThemeContext'
+import {useSavedVideos} from '../../context/SavedVideosContext'
 
 import {
   Container,
@@ -26,6 +27,8 @@ const VideoDetailBody = ({videoDetail}) => {
   const [dislike, setDislike] = useState(false)
 
   const {dark} = useTheme()
+  const {addVideo, removeVideo, isVideoSaved} = useSavedVideos()
+
   const {
     videoUrl,
     title,
@@ -33,7 +36,10 @@ const VideoDetailBody = ({videoDetail}) => {
     viewCount,
     channel,
     description,
+    id,
   } = videoDetail
+
+  const isSaved = isVideoSaved(id)
 
   const updatedDate = formatDistanceToNow(new Date(publishedAt), {
     addSuffix: true,
@@ -57,6 +63,14 @@ const VideoDetailBody = ({videoDetail}) => {
     }
   }
 
+  const toggleSave = () => {
+    if (isSaved) {
+      removeVideo(id)
+    } else {
+      addVideo(videoDetail)
+    }
+  }
+
   return (
     <Container dark={dark}>
       <ReactPlayer url={videoUrl} width="100%" height="580px" controls />
@@ -74,9 +88,9 @@ const VideoDetailBody = ({videoDetail}) => {
             <AiOutlineDislike style={{marginRight: '5px'}} />
             Dislike
           </Button>
-          <Button dark={dark}>
+          <Button onClick={toggleSave} active={isSaved} dark={dark}>
             <RiPlayListAddLine style={{marginRight: '5px'}} />
-            Save
+            {isSaved ? 'Saved' : 'Save'}
           </Button>
         </Interactions>
       </Details>

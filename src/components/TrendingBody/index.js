@@ -83,7 +83,7 @@ const TrendingBody = () => {
 
   const successView = () => (
     <>
-      <Header dark={dark}>
+      <Header dark={dark} data-testid="banner">
         <IconContainer dark={dark}>
           <Icon />
         </IconContainer>
@@ -105,6 +105,7 @@ const TrendingBody = () => {
             ? 'https://assets.ccbp.in/frontend/react-js/nxt-watch-failure-view-dark-theme-img.png'
             : 'https://assets.ccbp.in/frontend/react-js/nxt-watch-failure-view-light-theme-img.png'
         }
+        alt="failure view"
       />
       <FailureTitle dark={dark}>Oops! Something Went Wrong</FailureTitle>
       <FailureDescription dark={dark}>

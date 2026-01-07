@@ -11,7 +11,17 @@ import Sidebar from '../Sidebar'
 
 import VideoDetailBody from '../VideoDetailBody'
 
-import {Container, Split, Contents, LoadingContainer} from './style'
+import {
+  Container,
+  Split,
+  Contents,
+  LoadingContainer,
+  FailureContainer,
+  FailureImage,
+  FailureTitle,
+  FailureDescription,
+  RetryButton,
+} from './style'
 
 const apiStatus = {
   loading: 'loading',
@@ -28,6 +38,7 @@ const VideoDetail = () => {
   const jwtToken = Cookies.get('jwtToken')
 
   const fetchVideoDetails = async () => {
+    setStatus(apiStatus.loading)
     try {
       const response = await axios.get(`https://apis.ccbp.in/videos/${id}`, {
         headers: {
@@ -76,7 +87,24 @@ const VideoDetail = () => {
 
   const successView = () => <VideoDetailBody videoDetail={videoDetail} />
 
-  const failureView = () => {}
+  const failureView = () => (
+    <FailureContainer>
+      <FailureImage
+        src={
+          dark
+            ? 'https://assets.ccbp.in/frontend/react-js/nxt-watch-failure-view-dark-theme-img.png'
+            : 'https://assets.ccbp.in/frontend/react-js/nxt-watch-failure-view-light-theme-img.png'
+        }
+        alt="failure view"
+      />
+      <FailureTitle dark={dark}>Oops! Something Went Wrong</FailureTitle>
+      <FailureDescription dark={dark}>
+        We are having some trouble to complete your request.
+      </FailureDescription>
+      <FailureDescription dark={dark}>Please try again.</FailureDescription>
+      <RetryButton onClick={fetchVideoDetails}>Retry</RetryButton>
+    </FailureContainer>
+  )
 
   const renderContent = () => {
     if (status === apiStatus.loading) return loadingView()
@@ -87,7 +115,7 @@ const VideoDetail = () => {
   useEffect(() => fetchVideoDetails(), [])
 
   return (
-    <Container data-testid="home" dark={dark}>
+    <Container data-testid="videoItemDetails" dark={dark}>
       <Header />
       <Split>
         <Sidebar />

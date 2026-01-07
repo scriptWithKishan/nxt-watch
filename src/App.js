@@ -8,24 +8,32 @@ import Home from './components/Home'
 import VideoDetail from './components/VideoDetail'
 import Trending from './components/Trending'
 import Gaming from './components/Gaming'
+import SavedVideos from './components/SavedVideos'
+import NotFound from './components/NotFound'
 
 const App = () => (
   <Switch>
-    <Route path="/Login">
+    <Route exact path="/login">
       <Login />
     </Route>
     <ProtectedRoute exact path="/">
       <Home />
     </ProtectedRoute>
-    <ProtectedRoute path="/videos/:id">
+    <ProtectedRoute exact path="/videos/:id">
       <VideoDetail />
     </ProtectedRoute>
-    <ProtectedRoute path="/trending">
+    <ProtectedRoute exact path="/trending">
       <Trending />
     </ProtectedRoute>
-    <ProtectedRoute path="/gaming">
+    <ProtectedRoute exact path="/gaming">
       <Gaming />
     </ProtectedRoute>
+    <ProtectedRoute exact path="/saved-videos">
+      <SavedVideos />
+    </ProtectedRoute>
+    <Route>
+      <NotFound />
+    </Route>
   </Switch>
 )
 

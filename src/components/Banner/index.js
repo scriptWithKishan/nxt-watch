@@ -10,8 +10,8 @@ const Banner = props => {
   }
 
   return (
-    <Container>
-      <Close onClick={handleClick}>
+    <Container data-testid="banner">
+      <Close data-testid="close" onClick={handleClick}>
         <IoIosClose />
       </Close>
       <Logo
